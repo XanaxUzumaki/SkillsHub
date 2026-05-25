@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skillshub | Training</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        color: #333;
+    }
+
+    header {
+        background: #0a66c2;
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 22px;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 15px;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+    .hero {
+        padding: 40px;
+        text-align: center;
+        background: white;
+    }
+
+    .hero h2 {
+        margin-bottom: 10px;
+    }
+
+    .hero p {
+        color: #666;
+    }
+
+    .section-title {
+        margin: 30px 0 10px 40px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .course-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        padding: 20px 40px;
+    }
+
+    .course-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .course-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .course-card h3 {
+        margin-top: 0;
+        color: #0a66c2;
+    }
+
+    .course-card p {
+        color: #555;
+        font-size: 14px;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 15px;
+        background: #0a66c2;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .btn:hover {
+        background: #084a8f;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+        background: #0a66c2;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Skillshub Training</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="training.html">Training</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h2>Upgrade Your Skills & Build Your Future</h2>
+    <p>Choose a course below and start learning industry-ready skills today.</p>
+</div>
+
+<!-- WEB DEVELOPMENT -->
+<div class="section-title">Web Development</div>
+<div class="course-container">
+
+    <div class="course-card">
+        <h3>HTML & CSS Basics</h3>
+        <p>Learn how to build and style websites from scratch.</p>
+        <a href="courses.html?course=html" class="btn">Start Learning</a>
+    </div>
+
+    <div class="course-card">
+        <h3>JavaScript Fundamentals</h3>
+        <p>Make your websites interactive and dynamic.</p>
+        <a href="courses.html?course=javascript" class="btn">Start Learning</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Full Stack Introduction</h3>
+        <p>Understand frontend + backend development basics.</p>
+        <a href="courses.html?course=fullstack" class="btn">Start Learning</a>
+    </div>
+
+</div>
+
+<!-- BUSINESS SKILLS -->
+<div class="section-title">Business Skills</div>
+<div class="course-container">
+
+    <div class="course-card">
+        <h3>Entrepreneurship Basics</h3>
+        <p>Learn how to start and manage a small business.</p>
+        <a href="courses.html?course=entrepreneurship" class="btn">Start Learning</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Marketing Fundamentals</h3>
+        <p>Understand how to promote products and services.</p>
+        <a href="courses.html?course=marketing" class="btn">Start Learning</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Financial Literacy</h3>
+        <p>Learn budgeting, saving, and managing money effectively.</p>
+        <a href="courses.html?course=finance" class="btn">Start Learning</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Skillshub | Empowering Youth Through Skills</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Certificates</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SkillLink Hub</div>
+
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="training.html">Training</a>
+  </nav>
+</header>
+
+<div class="certificate">
+
+  <h1>🎓 Certificates</h1>
+
+  <div class="card">
+
+    <h2 id="certificateTitle"></h2>
+
+    <p>
+      Congratulations on completing your course.
+    </p>
+
+    <div class="badge">
+      Certified Learner
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const certificate =
+localStorage.getItem("certificate");
+
+if(certificate){
+  document.getElementById("certificateTitle").innerText =
+  certificate + " Certificate";
+}else{
+  document.getElementById("certificateTitle").innerText =
+  "No certificates earned yet";
+}
+</script>
+
+</body>
+</html>

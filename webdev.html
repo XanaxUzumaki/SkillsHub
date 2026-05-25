@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Web Development Course</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial;
+    }
+
+    body{
+      background:#f4f7fb;
+    }
+
+    /* NAVBAR */
+    nav{
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 60px;
+    }
+
+    nav h1{
+      font-size:28px;
+    }
+
+    /* HERO */
+    .hero{
+      height:250px;
+      background:linear-gradient(rgba(0,0,0,0.6),
+      rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      color:white;
+      text-align:center;
+    }
+
+    .hero h2{
+      font-size:48px;
+      margin-bottom:10px;
+    }
+
+    .hero p{
+      font-size:18px;
+    }
+
+    /* QUIZ SECTION */
+    .quiz-section{
+      display:flex;
+      justify-content:center;
+      margin-top:50px;
+      padding:20px;
+    }
+
+    .quiz-box{
+      background:white;
+      width:500px;
+      padding:35px;
+      border-radius:18px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .quiz-box h3{
+      margin-bottom:20px;
+      font-size:28px;
+    }
+
+    #question{
+      font-size:20px;
+      margin-bottom:20px;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      border-radius:10px;
+      border:1px solid #ccc;
+      font-size:16px;
+    }
+
+    #feedback{
+      margin-top:15px;
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    .correct{
+      color:green;
+    }
+
+    .wrong{
+      color:red;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h1>Training Hub</h1>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h2>Web Development</h2>
+  <p>Master HTML, CSS and JavaScript</p>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section">
+
+  <div class="quiz-box">
+
+    <h3>Course Quiz</h3>
+
+    <p id="question"></p>
+
+    <input type="text"
+    id="answerBox"
+    placeholder="Type your answer and press Enter">
+
+    <p id="feedback"></p>
+
+  </div>
+
+</section>
+
+<script>
+
+const questions = [
+
+  {
+    q:"What does HTML stand for?",
+    a:"hyper text markup language"
+  },
+
+  {
+    q:"What does CSS control?",
+    a:"style of web pages"
+  },
+
+  {
+    q:"Which language adds interactivity to websites?",
+    a:"javascript"
+  }
+
+];
+
+let current = 0;
+
+const question =
+document.getElementById("question");
+
+const input =
+document.getElementById("answerBox");
+
+const feedback =
+document.getElementById("feedback");
+
+question.textContent =
+questions[current].q;
+
+input.addEventListener("keypress",
+function(e){
+
+  if(e.key === "Enter"){
+
+    let answer =
+    input.value.toLowerCase().trim();
+
+    if(answer === questions[current].a){
+
+      feedback.textContent = "✔";
+      feedback.className = "correct";
+
+    } else {
+
+      feedback.textContent = "❌";
+      feedback.className = "wrong";
+
+    }
+
+    current++;
+
+    setTimeout(() => {
+
+      if(current < questions.length){
+
+        question.textContent =
+        questions[current].q;
+
+        input.value = "";
+
+        feedback.textContent = "";
+
+      } else {
+
+        question.textContent =
+        "🎉 Web Development Completed!";
+
+        input.style.display = "none";
+
+      }
+
+    },1000);
+
+  }
+
+});
+
+</script>
+
+</body>
+</html> 

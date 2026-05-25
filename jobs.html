@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SkillsHub Jobs</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial;
+      background:#f4f7fb;
+    }
+
+    /* HEADER */
+    h1{
+      text-align:center;
+      padding:30px 0;
+      margin:0;
+      background:#0a66c2;
+      color:white;
+      letter-spacing:1px;
+    }
+
+    /* JOB CONTAINER */
+    .container{
+      max-width:1000px;
+      margin:auto;
+      padding:30px;
+    }
+
+    /* JOB CARD */
+    .job{
+      background:white;
+      border-radius:15px;
+      padding:0;
+      margin-bottom:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+      overflow:hidden;
+      transition:0.3s ease;
+      position:relative;
+    }
+
+    .job:hover{
+      transform:translateY(-8px);
+      box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    /* IMAGE */
+    .job img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+    }
+
+    /* TEXT AREA */
+    .job-content{
+      padding:20px;
+    }
+
+    .job h2{
+      margin:0 0 10px 0;
+      font-size:20px;
+    }
+
+    .job p{
+      color:#666;
+      margin-bottom:15px;
+    }
+
+    /* APPLY BUTTON */
+    .apply-btn{
+      background:#16a34a;
+      color:white;
+      border:none;
+      padding:12px 18px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    .apply-btn:hover{
+      background:#15803d;
+    }
+
+    /* BADGE */
+    .badge{
+      position:absolute;
+      top:10px;
+      right:10px;
+      background:#ff9800;
+      color:white;
+      padding:5px 10px;
+      font-size:12px;
+      border-radius:20px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<h1>Latest Jobs</h1>
+
+<div class="container">
+
+  <!-- WEB DEV JOB -->
+  <div class="job">
+
+    <div class="badge">New</div>
+
+    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" alt="Web Dev">
+
+    <div class="job-content">
+
+      <h2>Junior Web Developer</h2>
+
+      <p>
+        Johannesburg • Full Time<br>
+        Build and maintain websites using HTML, CSS and JavaScript.
+      </p>
+
+      <button class="apply-btn"
+      onclick="window.location.href='apply.html'">
+        Apply Now
+      </button>
+
+    </div>
+  </div>
+
+  <!-- MARKETING JOB -->
+  <div class="job">
+
+    <div class="badge">Hot</div>
+
+    <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786" alt="Marketing">
+
+    <div class="job-content">
+
+      <h2>Marketing Assistant</h2>
+
+      <p>
+        Pretoria • Internship<br>
+        Assist with social media campaigns and branding strategies.
+      </p>
+
+      <button class="apply-btn"
+      onclick="window.location.href='apply.html'">
+        Apply Now
+      </button>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

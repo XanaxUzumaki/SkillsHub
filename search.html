@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Results</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div><b>Search SkillLink</b></div>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+</header>
+
+<div class="grid">
+
+  <div class="card job-item">
+    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+    <div class="card-content">
+      <h3>Web Developer Internship</h3>
+      <p>HTML, CSS, JS</p>
+    </div>
+  </div>
+
+  <div class="card job-item">
+    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72">
+    <div class="card-content">
+      <h3>Marketing Assistant</h3>
+      <p>Communication skills</p>
+    </div>
+  </div>
+
+  <div class="card job-item">
+    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df">
+    <div class="card-content">
+      <h3>IT Support Role</h3>
+      <p>Problem solving</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// REAL SEARCH FILTER
+const query = localStorage.getItem("searchQuery");
+
+const cards = document.querySelectorAll(".job-item");
+
+if(query){
+  cards.forEach(card => {
+    if(!card.innerText.toLowerCase().includes(query.toLowerCase())){
+      card.style.display = "none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>

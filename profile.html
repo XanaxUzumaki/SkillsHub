@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SkillsHub Profile</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial;
+    }
+
+    body{
+      background:#f4f7fb;
+    }
+
+    nav{
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 60px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:bold;
+      cursor:pointer;
+      color:#60a5fa;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:35px;
+    }
+
+    nav ul li{
+      cursor:pointer;
+      transition:0.3s;
+      font-size:17px;
+    }
+
+    nav ul li:hover{
+      color:#60a5fa;
+    }
+
+    .profile-header{
+      background:white;
+      width:90%;
+      max-width:1100px;
+      margin:40px auto;
+      border-radius:20px;
+      padding:40px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      display:flex;
+      gap:40px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .profile-pic{
+      width:150px;
+      height:150px;
+      border-radius:50%;
+      object-fit:cover;
+      border:5px solid #2563eb;
+    }
+
+    .profile-info input{
+      display:block;
+      width:320px;
+      padding:12px;
+      margin-bottom:12px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      font-size:16px;
+    }
+
+    .status{
+      background:#16a34a;
+      color:white;
+      display:inline-block;
+      padding:10px 16px;
+      border-radius:8px;
+      margin-top:10px;
+      font-size:15px;
+    }
+
+    .container{
+      width:90%;
+      max-width:1100px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:1fr 2fr;
+      gap:30px;
+      margin-bottom:60px;
+    }
+
+    .sidebar{
+      display:flex;
+      flex-direction:column;
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      padding:28px;
+      border-radius:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .progress-bar{
+      width:100%;
+      background:#ddd;
+      height:12px;
+      border-radius:20px;
+      overflow:hidden;
+      margin-top:15px;
+    }
+
+    .progress{
+      width:0%;
+      height:100%;
+      background:#2563eb;
+      transition:0.4s;
+    }
+
+    .btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      background:#2563eb;
+      color:white;
+      font-size:17px;
+      cursor:pointer;
+      margin-top:15px;
+      font-weight:bold;
+    }
+
+    .green-btn{
+      background:#16a34a;
+    }
+
+    .custom-input{
+      width:100%;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      margin-bottom:15px;
+      font-size:15px;
+    }
+
+    .skills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:15px;
+    }
+
+    .skill{
+      background:#e0edff;
+      color:#2563eb;
+      padding:10px 18px;
+      border-radius:30px;
+      font-size:14px;
+      font-weight:bold;
+    }
+
+    #responseBox{
+      display:none;
+      margin-top:15px;
+      padding:15px;
+      border-radius:12px;
+      background:#dbeafe;
+      color:#075985;
+      font-weight:bold;
+    }
+
+    /* POPUP */
+    #popup{
+      display:none;
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.6);
+      justify-content:center;
+      align-items:center;
+    }
+
+    #popupContent{
+      background:white;
+      padding:30px;
+      border-radius:15px;
+      text-align:center;
+      width:90%;
+      max-width:400px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo" onclick="window.location.href='index.html'">
+    SkillsHub
+  </div>
+
+  <ul>
+    <li onclick="window.location.href='index.html'">Home</li>
+    <li onclick="window.location.href='jobs.html'">Jobs</li>
+    <li onclick="window.location.href='course.html'">Courses</li>
+    <li onclick="window.location.href='profile.html'">Profile</li>
+  </ul>
+</nav>
+
+<section class="profile-header">
+
+  <img class="profile-pic" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1200">
+
+  <div class="profile-info">
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="text" id="job" placeholder="Job Title">
+    <input type="text" id="location" placeholder="Location">
+    <input type="email" id="email" placeholder="Email Address">
+
+    <div class="status">Open to Work</div>
+
+  </div>
+
+</section>
+
+<div class="container">
+
+  <div class="sidebar">
+
+    <div class="card">
+
+      <h2>Profile Strength</h2>
+
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <p id="progressText">0% Complete</p>
+
+      <div id="responseBox"></div>
+
+    </div>
+
+    <div class="card">
+
+      <h2>My CV</h2>
+
+      <input type="file" id="cvUpload">
+
+      <button class="btn" onclick="uploadCV()">Upload CV</button>
+
+      <p id="cvStatus" style="margin-top:10px;color:#16a34a;font-weight:bold;"></p>
+
+    </div>
+
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2>Work Experience</h2>
+      <input type="text" id="experienceInput" class="custom-input">
+      <button class="btn" onclick="addExperience()">Add Experience</button>
+      <div id="experienceList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Education</h2>
+      <input type="text" id="educationInput" class="custom-input">
+      <button class="btn" onclick="addEducation()">Add Education</button>
+      <div id="educationList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Skills</h2>
+      <input type="text" id="skillInput" class="custom-input">
+      <button class="btn" onclick="addSkill()">Add Skill</button>
+      <div id="skillsList"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+  <div id="popupContent">
+    <h2 style="color:#16a34a;">✔ Success</h2>
+    <p>Application submitted successfully!</p>
+    <button class="btn" onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+
+function uploadCV(){
+  let file = document.getElementById("cvUpload").files[0];
+
+  if(file){
+    document.getElementById("cvStatus").innerText =
+      "CV uploaded: " + file.name;
+
+    updateProgress();
+  } else {
+    alert("Please select a CV file first.");
+  }
+}
+
+function showPopup(){
+  document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display = "none";
+}
+
+function updateProgress(){
+
+  let completed = 0;
+
+  if(document.getElementById("name").value !== "") completed += 15;
+  if(document.getElementById("job").value !== "") completed += 15;
+  if(document.getElementById("location").value !== "") completed += 15;
+  if(document.getElementById("email").value !== "") completed += 15;
+
+  if(document.getElementById("experienceList").children.length > 0) completed += 20;
+  if(document.getElementById("educationList").children.length > 0) completed += 10;
+  if(document.getElementById("skillsList").children.length > 0) completed += 10;
+
+  if(document.getElementById("cvUpload").files.length > 0) completed += 15;
+
+  document.getElementById("progress").style.width = completed + "%";
+  document.getElementById("progressText").innerHTML = completed + "% Complete";
+
+  if (completed >= 100) {
+    document.getElementById("responseBox").style.display = "block";
+    document.getElementById("responseBox").innerHTML =
+      "✅ Profile Complete! You can now apply for jobs.";
+
+    showPopup(); // 🔥 POPUP TRIGGER
+  } else {
+    document.getElementById("responseBox").style.display = "none";
+  }
+}
+
+function addExperience(){
+  let input = document.getElementById("experienceInput");
+
+  if(input.value !== ""){
+    let div = document.createElement("div");
+    div.className = "experience-item";
+    div.innerHTML = "<h3>" + input.value + "</h3>";
+    document.getElementById("experienceList").appendChild(div);
+    input.value = "";
+    updateProgress();
+  }
+}
+
+function addEducation(){
+  let input = document.getElementById("educationInput");
+
+  if(input.value !== ""){
+    let div = document.createElement("div");
+    div.className = "education-item";
+    div.innerHTML = "<h3>" + input.value + "</h3>";
+    document.getElementById("educationList").appendChild(div);
+    input.value = "";
+    updateProgress();
+  }
+}
+
+function addSkill(){
+  let input = document.getElementById("skillInput");
+
+  if(input.value !== ""){
+    let div = document.createElement("div");
+    div.className = "skill";
+    div.innerHTML = input.value;
+    document.getElementById("skillsList").appendChild(div);
+    input.value = "";
+    updateProgress();
+  }
+}
+
+document.querySelectorAll("input").forEach(input => {
+  input.addEventListener("input", updateProgress);
+});
+
+updateProgress();
+
+</script>
+
+</body>
+</html>

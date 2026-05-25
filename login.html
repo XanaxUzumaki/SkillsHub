@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="card-content">
+      <h2>SkillLink Login</h2>
+
+      <input id="name" placeholder="Name"><br><br>
+      <input id="skill" placeholder="Skill (e.g. coding)"><br><br>
+
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="storage.js"></script>
+
+<script>
+function login(){
+  const user = {
+    name: name.value,
+    skill: skill.value
+  };
+
+  saveUser(user);
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

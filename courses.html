@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SkillsHub Courses</title>
+
+  <style>
+
+    nav{
+      background:#08122e;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 50px;
+    }
+
+    nav h1{
+      color:white;
+      font-size:45px;
+      margin:0;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:40px;
+      margin:0;
+      padding:0;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      font-size:18px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#4da3ff;
+    }
+
+    body{
+      font-family:Arial;
+      background:#f4f7fb;
+      margin:0;
+      padding:0;
+    }
+
+    .hero{
+      background:#0f172a;
+      color:white;
+      text-align:center;
+      padding:60px 20px;
+    }
+
+    .hero h1{
+      font-size:45px;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      font-size:18px;
+    }
+
+    .category-buttons{
+      text-align:center;
+      margin:40px 0;
+    }
+
+    .category-buttons button{
+      margin:10px;
+      width:auto;
+      padding:12px 25px;
+    }
+
+    .courses-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+      padding:40px;
+    }
+
+    .course-card{
+      background:white;
+      padding:30px;
+      border-radius:18px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .course-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .course-card h2{
+      color:#0f172a;
+    }
+
+    .course-card p{
+      color:#555;
+      margin:20px 0;
+    }
+
+    .tags span{
+      background:#e2e8f0;
+      padding:8px 14px;
+      border-radius:20px;
+      margin-right:10px;
+      font-size:14px;
+    }
+
+    .container{
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      margin:40px auto;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      max-width:800px;
+    }
+
+    button{
+      background:#0a66c2;
+      color:white;
+      padding:12px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      margin-top:10px;
+      width:100%;
+      font-size:16px;
+    }
+
+    button:hover{
+      background:#084a8f;
+    }
+
+    label{
+      display:block;
+      margin:8px 0;
+    }
+
+    .question{
+      margin-bottom:30px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<nav>
+    <h1>SkillsHub</h1>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="training.html">Training</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="profile.html">Profile</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <h1>SkillsHub Training Academy</h1>
+    <p>Explore professional Business and IT courses designed for career growth.</p>
+</header>
+
+<div class="category-buttons">
+    <button onclick="filterCourses('all')">All Courses</button>
+    <button onclick="filterCourses('it')">IT Skills</button>
+    <button onclick="filterCourses('business')">Business Skills</button>
+</div>
+
+<div class="courses-grid">
+
+    <div class="course-card it">
+        <h2>HTML & CSS Basics</h2>
+        <button onclick="window.location.href='course.html?course=html'">Start Course</button>
+    </div>
+
+    <div class="course-card it">
+        <h2>JavaScript Fundamentals</h2>
+        <button onclick="window.location.href='course.html?course=javascript'">Start Course</button>
+    </div>
+
+    <div class="course-card it">
+        <h2>Full Stack Introduction</h2>
+        <button onclick="window.location.href='course.html?course=fullstack'">Start Course</button>
+    </div>
+
+    <div class="course-card business">
+        <h2>Entrepreneurship Basics</h2>
+        <button onclick="window.location.href='course.html?course=entrepreneurship'">Start Course</button>
+    </div>
+
+    <div class="course-card business">
+        <h2>Marketing Fundamentals</h2>
+        <button onclick="window.location.href='course.html?course=marketing'">Start Course</button>
+    </div>
+
+    <div class="course-card business">
+        <h2>Financial Literacy</h2>
+        <button onclick="window.location.href='course.html?course=finance'">Start Course</button>
+    </div>
+
+</div>
+
+<!-- QUIZ -->
+<div class="container">
+
+    <h2 id="title">Loading Course...</h2>
+
+    <button onclick="goBack()" style="width:auto;">⬅ Back to Courses</button>
+
+    <p id="progressText"></p>
+
+    <div id="quiz"></div>
+
+    <button onclick="submitQuiz()">Submit Quiz</button>
+
+    <h3 id="result"></h3>
+
+</div>
+
+<script>
+
+// GET COURSE
+const params = new URLSearchParams(window.location.search);
+const course = params.get("course");
+
+// QUIZ DATABASE
+const quizzes = {
+
+    html: {
+        title: "HTML & CSS Basics",
+        questions: [
+            {q:"What does HTML stand for?", a:["Hyper Text Markup Language","Hot Mail","High Tech"], correct:0}
+        ]
+    },
+
+    javascript: {
+        title: "JavaScript Fundamentals",
+        questions: [
+            {q:"What is JS used for?", a:["Interactivity","Design","Database"], correct:0}
+        ]
+    },
+
+    fullstack: {
+        title: "Full Stack Introduction",
+        questions: [
+            {q:"Frontend is?", a:["User interface","Server","Database"], correct:0}
+        ]
+    },
+
+    entrepreneurship: {
+        title: "Entrepreneurship Basics",
+        questions: [
+            {q:"What is entrepreneurship?", a:["Starting a business","Gaming","Studying"], correct:0}
+        ]
+    },
+
+    marketing: {
+        title: "Marketing Fundamentals",
+        questions: [
+            {q:"Marketing is?", a:["Promoting products","Coding","Cooking"], correct:0}
+        ]
+    },
+
+    finance: {
+        title: "Financial Literacy",
+        questions: [
+            {q:"Saving money means?", a:["Keeping for future","Spending all","Losing"], correct:0}
+        ]
+    }
+};
+
+// SAFE LOAD
+let currentQuiz = course && quizzes[course] ? quizzes[course] : null;
+
+let savedProgress = JSON.parse(localStorage.getItem("progress")) || {};
+
+const quizDiv = document.getElementById("quiz");
+const title = document.getElementById("title");
+const container = document.querySelector(".container");
+
+function goBack(){
+    window.location.href = "courses.html";
+}
+
+quizDiv.innerHTML = "";
+
+if(!currentQuiz){
+
+    container.style.display = "none";
+
+}else{
+
+    title.innerText = currentQuiz.title;
+
+    if(savedProgress[course] !== undefined){
+        document.getElementById("progressText").innerText =
+        "Last Score: " + savedProgress[course] + "%";
+    }
+
+    currentQuiz.questions.forEach((q, index) => {
+
+        let html = `<div class="question"><p><b>${q.q}</b></p>`;
+
+        q.a.forEach((option,i)=>{
+            html += `
+            <label>
+              <input type="radio" name="q${index}" value="${i}">
+              ${option}
+            </label>`;
+        });
+
+        html += `</div>`;
+        quizDiv.innerHTML += html;
+    });
+}
+
+// SUBMIT QUIZ
+function submitQuiz(){
+
+    if(!currentQuiz){
+        alert("Please select a course first");
+        return;
+    }
+
+    let score = 0;
+    let output = "";
+
+    currentQuiz.questions.forEach((q,index)=>{
+
+        let selected = document.querySelector(`input[name="q${index}"]:checked`);
+
+        if(!selected){
+            output += `<p>Q${index+1}: Not answered</p>`;
+            return;
+        }
+
+        if(parseInt(selected.value) === q.correct){
+            score++;
+            output += `<p>Q${index+1}: Correct</p>`;
+        }else{
+            output += `<p>Q${index+1}: Wrong</p>`;
+        }
+    });
+
+    let percent = Math.round((score/currentQuiz.questions.length)*100);
+    let status = percent >= 70 ? "PASS" : "FAIL";
+
+    output += `<hr><h3>${score}/${currentQuiz.questions.length} (${percent}%)</h3>`;
+    output += `<h2>Status: ${status}</h2>`;
+
+    if(status === "PASS"){
+        output += `<h3>🏆 Certificate Earned: ${currentQuiz.title}</h3>`;
+    }else{
+        output += `<h3>❌ Try again</h3>`;
+    }
+
+    document.getElementById("result").innerHTML = output;
+
+    savedProgress[course] = percent;
+    localStorage.setItem("progress", JSON.stringify(savedProgress));
+}
+
+// FILTER
+function filterCourses(category){
+
+    document.querySelectorAll(".course-card").forEach(card=>{
+
+        if(category==="all" || card.classList.contains(category)){
+            card.style.display="block";
+        }else{
+            card.style.display="none";
+        }
+
+    });
+}
+
+</script>
+
+</body>
+</html>

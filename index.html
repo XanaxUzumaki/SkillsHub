@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SkillsHub</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial;
+    }
+
+    body{
+      background:#f4f7fb;
+    }
+
+    nav{
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 60px;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li{
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    nav ul li:hover{
+      color:#60a5fa;
+    }
+
+    .hero{
+      height:500px;
+      background:
+      linear-gradient(rgba(0,0,0,0.65),
+      rgba(0,0,0,0.65)),
+      url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero h1{
+      font-size:65px;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      font-size:22px;
+      margin-bottom:35px;
+      color:#e5e7eb;
+    }
+
+    .search-box{
+      background:white;
+      width:720px;
+      max-width:95%;
+      display:flex;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .search-box input{
+      flex:1;
+      padding:18px;
+      border:none;
+      outline:none;
+      font-size:16px;
+    }
+
+    .search-box button{
+      background:#2563eb;
+      color:white;
+      border:none;
+      padding:18px 28px;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    .search-box button:hover{
+      background:#1d4ed8;
+    }
+
+    .courses{
+      padding:80px 40px;
+    }
+
+    .courses h2{
+      text-align:center;
+      margin-bottom:50px;
+      font-size:42px;
+      color:#0f172a;
+    }
+
+    .course-container{
+      display:flex;
+      justify-content:center;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .card{
+      width:350px;
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card img{
+      width:100%;
+      height:230px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      margin-bottom:15px;
+      font-size:28px;
+      color:#111827;
+    }
+
+    .card-content p{
+      color:#555;
+      margin-bottom:25px;
+      line-height:1.6;
+    }
+
+    .btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      background:#2563eb;
+      color:white;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#1d4ed8;
+    }
+
+    /* ===================================== */
+    /* EMPLOYER & EMPLOYEE COMMUNICATION */
+    /* ===================================== */
+
+    .communication-section{
+      width:90%;
+      max-width:1100px;
+      margin:0 auto 80px;
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .communication-section h2{
+      text-align:center;
+      font-size:38px;
+      margin-bottom:10px;
+      color:#0f172a;
+    }
+
+    .communication-text{
+      text-align:center;
+      color:#666;
+      margin-bottom:40px;
+      font-size:17px;
+    }
+
+    .chat-container{
+      max-width:850px;
+      margin:auto;
+    }
+
+    .message{
+      padding:22px;
+      border-radius:18px;
+      margin-bottom:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .employer{
+      background:#f8fafc;
+    }
+
+    .employee{
+      background:#dbeafe;
+    }
+
+    .message-header{
+      display:flex;
+      align-items:center;
+      margin-bottom:15px;
+    }
+
+    .message-header img{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      margin-right:15px;
+    }
+
+    .message-header h3{
+      color:#111827;
+      margin-bottom:3px;
+    }
+
+    .message-header span{
+      color:gray;
+      font-size:14px;
+    }
+
+    .message p{
+      color:#374151;
+      line-height:1.7;
+    }
+
+    .time{
+      display:block;
+      margin-top:15px;
+      color:gray;
+      font-size:13px;
+    }
+
+    .chat-input{
+      display:flex;
+      gap:15px;
+      margin-top:35px;
+      flex-wrap:wrap;
+    }
+
+    .chat-input input{
+      flex:1;
+      padding:16px;
+      border:1px solid #ccc;
+      border-radius:12px;
+      font-size:15px;
+    }
+
+    .chat-input button{
+      background:#2563eb;
+      color:white;
+      border:none;
+      padding:16px 25px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:15px;
+    }
+
+    .chat-input button:hover{
+      background:#1d4ed8;
+    }
+
+    /* ============================= */
+    /* COMMUNITY FORUM */
+    /* ============================= */
+
+    .forum-section{
+      width:90%;
+      max-width:1100px;
+      margin:0 auto 80px;
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .forum-section h2{
+      font-size:36px;
+      margin-bottom:10px;
+      color:#0f172a;
+    }
+
+    .forum-section p{
+      color:#666;
+      margin-bottom:25px;
+    }
+
+    .forum-input{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:25px;
+    }
+
+    .forum-input input{
+      flex:1;
+      padding:14px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      font-size:15px;
+    }
+
+    .forum-input button{
+      background:#2563eb;
+      color:white;
+      border:none;
+      padding:14px 24px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .post{
+      background:#f8fafc;
+      border:1px solid #e5e7eb;
+      padding:18px;
+      border-radius:12px;
+      margin-bottom:15px;
+    }
+
+    .post p{
+      margin-bottom:8px;
+      color:#111827;
+    }
+
+    .post small{
+      color:#6b7280;
+    }
+
+    footer{
+      background:#0f172a;
+      color:white;
+      text-align:center;
+      padding:25px;
+      margin-top:50px;
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+        padding:20px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero h1{
+        font-size:45px;
+      }
+
+      .chat-input{
+        flex-direction:column;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<nav>
+
+  <div class="logo"
+  onclick="window.location.href='index.html'">
+    SkillsHub
+  </div>
+
+  <ul>
+
+    <li onclick="window.location.href='index.html'">Home</li>
+    <li onclick="window.location.href='training.html'">Training</li>
+    <li onclick="window.location.href='courses.html'">Courses</li>
+    <li onclick="window.location.href='jobs.html'">Jobs</li>
+    <li onclick="window.location.href='profile.html'">Profile</li>
+
+  </ul>
+
+</nav>
+
+<section class="hero">
+
+  <h1>Build Your Future</h1>
+  <p>Learn skills, connect with employers, and discover opportunities</p>
+
+  <div class="search-box">
+
+    <input type="text" id="searchInput"
+    placeholder="Search training, courses, jobs or profile...">
+
+    <button onclick="searchWebsite()">Search</button>
+
+  </div>
+
+</section>
+
+<section class="courses">
+
+  <h2>Popular Courses</h2>
+
+  <div class="course-container">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200">
+
+      <div class="card-content">
+
+        <h3>Web Development</h3>
+
+        <p>
+          Learn HTML, CSS and JavaScript and build modern websites.
+        </p>
+
+        <button class="btn"
+        onclick="window.location.href='webdev.html'">
+          Start Learning
+        </button>
+
+      </div>
+    </div>
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200">
+
+      <div class="card-content">
+
+        <h3>Business Skills</h3>
+
+        <p>
+          Learn entrepreneurship, leadership, and marketing skills.
+        </p>
+
+        <button class="btn"
+        onclick="window.location.href='business.html'">
+          Start Learning
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- EMPLOYER COMMUNICATION SECTION -->
+
+<section class="communication-section">
+
+  <h2>Employer & Employee Communication</h2>
+
+  <p class="communication-text">
+    Employers and applicants can communicate directly about interviews,
+    applications, updates, and opportunities.
+  </p>
+
+  <div class="chat-container">
+
+    <div class="message employer">
+
+      <div class="message-header">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+        <div>
+          <h3>Tech Solutions Ltd</h3>
+          <span>Employer</span>
+        </div>
+
+      </div>
+
+      <p>
+        Hello Lennox, your application for Junior Web Developer
+        has been shortlisted. Your interview is scheduled for
+        tomorrow at 10:00 AM.
+      </p>
+
+      <span class="time">09:15 AM</span>
+
+    </div>
+
+    <div class="message employee">
+
+      <div class="message-header">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png">
+
+        <div>
+          <h3>You</h3>
+          <span>Applicant</span>
+        </div>
+
+      </div>
+
+      <p>
+        Thank you for the opportunity. I will attend the interview.
+      </p>
+
+      <span class="time">09:20 AM</span>
+
+    </div>
+
+  </div>
+
+  <div class="chat-input">
+
+    <input type="text" id="messageInput"
+    placeholder="Type your message...">
+
+    <button onclick="sendMessage()">
+      Send Message
+    </button>
+
+  </div>
+
+</section>
+
+<!-- COMMUNITY FORUM -->
+
+<section class="forum-section">
+
+  <h2>Community Discussion Forum</h2>
+
+  <p>
+    Share advice, ask questions, and discuss career opportunities.
+  </p>
+
+  <div class="forum-input">
+
+    <input type="text" id="postInput"
+    placeholder="Write something...">
+
+    <button onclick="addPost()">Post</button>
+
+  </div>
+
+  <div id="postList"></div>
+
+</section>
+
+<footer>
+
+  <p>© 2026 SkillsHub. All rights reserved.</p>
+
+</footer>
+
+<script>
+
+function searchWebsite() {
+
+  let input = document
+    .getElementById("searchInput")
+    .value
+    .toLowerCase()
+    .trim();
+
+  const pages = {
+    "training": "training.html",
+    "courses": "courses.html",
+    "jobs": "jobs.html",
+    "profile": "profile.html",
+    "home": "index.html"
+  };
+
+  if (pages[input]) {
+
+    window.location.href = pages[input];
+
+  } else {
+
+    alert("Page not found");
+
+  }
+}
+
+document.getElementById("searchInput")
+.addEventListener("keypress", function(event) {
+
+  if (event.key === "Enter") {
+
+    searchWebsite();
+
+  }
+
+});
+
+
+/* FORUM POSTS */
+
+function addPost(){
+
+  let input = document.getElementById("postInput");
+
+  if(input.value.trim() === ""){
+
+    alert("Please write something.");
+    return;
+
+  }
+
+  let post = document.createElement("div");
+
+  post.className = "post";
+
+  post.innerHTML = `
+  
+    <p>${input.value}</p>
+
+    <small>SkillsHub Community • Just now</small>
+  
+  `;
+
+  document.getElementById("postList")
+  .prepend(post);
+
+  input.value = "";
+}
+
+
+/* CHAT MESSAGES */
+
+function sendMessage(){
+
+  let input = document
+  .getElementById("messageInput");
+
+  if(input.value.trim() === ""){
+
+    alert("Please type a message");
+    return;
+
+  }
+
+  let chatContainer =
+  document.querySelector(".chat-container");
+
+  let newMessage =
+  document.createElement("div");
+
+  newMessage.classList.add("message","employee");
+
+  newMessage.innerHTML = `
+
+    <div class="message-header">
+
+      <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png">
+
+      <div>
+        <h3>You</h3>
+        <span>Applicant</span>
+      </div>
+
+    </div>
+
+    <p>${input.value}</p>
+
+    <span class="time">Just now</span>
+
+  `;
+
+  chatContainer.appendChild(newMessage);
+
+  input.value = "";
+
+}
+
+</script>
+
+</body>
+</html>

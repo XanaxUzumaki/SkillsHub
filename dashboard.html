@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div><b>SkillLink Hub</b></div>
+  <nav>
+    <a href="jobs.html">Jobs</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1 id="welcome"></h1>
+  <p>Your career dashboard is ready</p>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+    <div class="card-content">
+      <h3>Find Jobs</h3>
+      <button onclick="window.location.href='jobs.html'">Open</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+    <div class="card-content">
+      <h3>Training</h3>
+      <button>Start Learning</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="storage.js"></script>
+
+<script>
+const user = getUser();
+
+if(!user){
+  window.location.href = "login.html";
+}
+
+document.getElementById("welcome").innerText =
+"Welcome, " + user.name;
+</script>
+
+</body>
+</html>
